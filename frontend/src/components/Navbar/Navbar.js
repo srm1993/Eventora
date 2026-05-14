@@ -1,99 +1,84 @@
 import { useState, useEffect } from "react";
-import {Link} from "react-router-dom";
-
-import {BiSolidUserCircle} from "react-icons/bi";
-import Logo from "../../assets/logo_circle.jpg";
-
+import { Link, useNavigate } from "react-router-dom";
+import { BiSolidUserCircle } from "react-icons/bi";
+import Logo from "../../assets/logo_circle.png";
 import "./Navbar.css";
 
-export default function Navbar(props){
-    const [user, setUser] = useState();
+export default function Navbar() {
+    const [role, setRole] = useState("");
+    const navigate = useNavigate();
 
     useEffect(() => {
-        setInterval(() => {
-            const user = localStorage.getItem("user");
-            setUser(user);
-        }, [])
-    }, 5000)
-    
+        const interval = setInterval(() => {
+            setRole(localStorage.getItem("user"));
+        }, 500);
+
+        return () => clearInterval(interval);
+    }, []);
+
     const logout = () => {
-        localStorage.setItem("loginStatus", false);
-        return localStorage.removeItem("user");
-    }
+        localStorage.clear();
+        setRole("");
+        navigate("/");
+    };
 
-    if (user === "admin"){
-        return(
-            <nav class="navbar navbar-expand-lg">
-                <div class = "container-fluid box">
-                <img className = "logo" src = {Logo}></img>
-                <div class="menu">
-                    <ul>
-                    <li><Link to = "/">Home</Link></li>
-                    <li><Link to = "/view-event">View Events</Link></li>
-                    <li><Link to = "/create-event">Create Event</Link></li>
-                    <li><Link to = "/view-user">View Users</Link></li>
-                </ul>
-                </div>
-                <div class = "dropdown">
-                    <button class = "dropbtn">
-                        <BiSolidUserCircle className="usericon admin"/>
-                        {user}
-                    </button>
-                    <div class = "dropdown-content admin">
-                        <Link to = "/" onClick={logout}>Logout</Link>
-                    </div>
-                    
+    const MenuLinks = () => (
+        <ul className="nav-links">
+            <li><Link to="/">Home</Link></li>
+
+            {role === "admin" && (
+                <>
+                    <li><Link to="/view-event">View Events</Link></li>
+                    <li><Link to="/create-event">Create Event</Link></li>
+                    <li><Link to="/view-user">Users</Link></li>
+                </>
+            )}
+
+            {role && role !== "admin" && (
+                <>
+                    <li><Link to="/view-event">Events</Link></li>
+                    <li><Link to="/contact">Contact</Link></li>
+                </>
+            )}
+
+            {!role && <li><Link to="/contact">Contact</Link></li>}
+        </ul>
+    );
+
+    const ProfileMenu = () => {
+        if (!role) return null;
+
+        return (
+            <div className="profile">
+                <BiSolidUserCircle className="icon" />
+                <span className="role">{role}</span>
+
+                <div className="dropdown">
+                    {role !== "admin" && (
+                        <>
+                            <Link to="/edit-profile">Edit Profile</Link>
+                            <Link to="/booked-events">Booked Events</Link>
+                        </>
+                    )}
+                    <button onClick={logout}>Logout</button>
                 </div>
             </div>
-            </nav> 
-        )
-    }
+        );
+    };
 
-    else if(user){
-        return(
-            <nav class="navbar navbar-expand-lg">
-                <div class="container-fluid box"> 
-                <img className = "logo" src = {Logo}></img>
-                <div class="menu">
-                    <ul>
-                    <li><Link to = "/">Home</Link></li>
-                    <li><Link to = "/view-event">Events</Link></li>
-                    <li><Link to = "/contact">CONTACT US</Link></li>
-                </ul>
+    return (
+        <nav className="navbar">
+            <div className="nav-container">
+
+                <div className="logo-section">
+                    <img src={Logo} alt="logo" className="logo" />
                 </div>
-                <div class = "dropdown">
-                    <button class = "dropbtn">
-                        <BiSolidUserCircle className="usericon user"/>
-                        {user}
-                    </button>
-                    <div class = "dropdown-content user">
-                        <Link to = "/edit-profile">Edit Profile</Link>
-                        <Link to = "/booked-events">Booked Events</Link>
-                        <Link to = "/" onClick={logout}>Logout</Link>
-                    </div>
-                    
-                </div>
+
+                <MenuLinks />
+
+                <ProfileMenu />
+
             </div>
-            </nav> 
-        )
-    }
-    else{
-        return(
-            <nav class="navbar navbar-expand-lg">
-                <div class="container-fluid box">
-                <img className = "logo" src = {Logo}></img>
-                <div class="menu">
-                    <ul>
-                    <li><Link to = "/">Home</Link></li>
-                    <li><Link to = "/contact">CONTACT US</Link></li>
-                </ul>
-                </div>
-                </div>
-            </nav> 
-        )
-    }
-
-    
-    
-    
+        </nav>
+    );
 }

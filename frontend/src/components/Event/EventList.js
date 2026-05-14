@@ -6,7 +6,7 @@ const EventList = () => {
   const [arr, setArr] = useState([])
 
   useEffect(() => {
-    Axios.get("https://eventhub-t514.onrender.com/eventRoute/event-list")
+    Axios.get("http://localhost:4000/eventRoute/event-list")
     .then((res) => {
       if(res.status === 200)
         setArr(res.data);
@@ -15,7 +15,7 @@ const EventList = () => {
         Promise.reject();
     })
     .catch((err) => alert(err));
-  })
+  },[])
   
   const EventListItems  = () => {
     return arr.map((val, index) => {

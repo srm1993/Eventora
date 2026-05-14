@@ -1,53 +1,105 @@
+
+/* ===== GRID LAYOUT ===== */
+.cardContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    padding: 40px;
+    background: linear-gradient(135deg, #0f172a, #111827);
+}
+
+/* ===== CARD ===== */
 .eventCard {
-    /* background-color: rgb(108, 117, 125); */
-    background-image: -moz-linear-gradient( black, gray);
-    /* border: 2px solid rgb(33, 37, 41); */
-    border-radius: 10px;
-    margin: 10px;
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(12px);
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.1);
     padding: 20px;
     color: white;
-    max-width: 25%;
-    min-width: 25%;
+    transition: 0.3s;
 }
-
 
 .eventCard:hover {
-    transform: scale(1.05); /* Scale up the card on hover */
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
 }
 
-.cardButton{
-    margin: 2px;
+/* TITLE */
+.eventCard .card-title {
+    font-size: 22px;
+    color: #ff7a00;
+}
+
+/* SUBTITLE */
+.eventCard .card-subtitle {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+/* TEXT */
+.card-text {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #e5e7eb;
+    line-height: 1.6;
+}
+
+/* ===== BUTTONS ===== */
+.cardButton {
+    width: 100%;
+    margin-top: 10px;
     padding: 10px;
-    font-size: 1.15vw;
-    border: 2px solid #dadada;
-    border-radius: 7px;
-    font-weight: bold; 
-    cursor: pointer;  
-
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
 }
 
-.cardButton:hover{
-    outline: none;
-    border-color: #9ecaed;
-    box-shadow: 0 0 10px #9ecaed;
+/* BUTTON TYPES */
+.view {
+    background: #facc15;
+    color: black;
 }
 
-
-.cardContainer {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    margin: 10px;
-    margin-top: 8%;
-    justify-content: center;
+.book {
+    background: #22c55e;
+    color: white;
 }
 
+.update {
+    background: #3b82f6;
+    color: white;
+}
+
+.delete {
+    background: #ef4444;
+    color: white;
+}
+
+.cardButton:hover {
+    transform: scale(1.03);
+}
+
+/* ===== TABLE ===== */
 .userTable {
-    margin:50px auto;    
-    font-size: small;    
+    width: 100%;
+    margin-top: 15px;
+    border-collapse: collapse;
+    background: rgba(255,255,255,0.05);
+    color: white;
+    border-radius: 10px;
+    overflow: hidden;
 }
 
-.userTable td{
-    max-width: 115px;
-    word-wrap: break-word;
+.userTable th,
+.userTable td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.userTable th {
+    background: rgba(255,122,0,0.2);
+    color: #ff7a00;
 }

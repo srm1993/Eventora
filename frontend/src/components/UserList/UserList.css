@@ -1,8 +1,80 @@
-.userDisplayTable th,td{
-    color: aliceblue;
+
+/* ===== PAGE BACKGROUND ===== */
+.user-page {
+    min-height: 100vh;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #0f172a, #111827);
+    color: white;
+    text-align: center;
 }
 
-.delete-button{
-    margin: 5px;
-    border-radius: 10px;
+/* ===== TITLE ===== */
+.title {
+    font-size: 28px;
+    margin-bottom: 25px;
+    color: #ff7a00;
+    font-weight: bold;
+}
+
+/* ===== TABLE WRAPPER ===== */
+.table-wrapper {
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+}
+
+/* ===== TABLE ===== */
+.user-table {
+    width: 80%;
+    max-width: 900px;
+    border-collapse: collapse;
+
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(12px);
+
+    border-radius: 14px;
+    overflow: hidden;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* HEADER */
+.user-table thead {
+    background: rgba(255, 122, 0, 0.2);
+}
+
+.user-table th {
+    padding: 14px;
+    font-size: 14px;
+    color: #ff7a00;
+    text-transform: uppercase;
+}
+
+/* ROWS */
+.user-table td {
+    padding: 14px;
+    font-size: 14px;
+    color: #e5e7eb;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+/* HOVER EFFECT */
+.user-table tbody tr:hover {
+    background: rgba(255,255,255,0.08);
+    transition: 0.3s;
+}
+
+/* ===== DELETE BUTTON (if used in row component) ===== */
+.delete-button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 8px;
+    background: #ef4444;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.delete-button:hover {
+    transform: scale(1.05);
 }

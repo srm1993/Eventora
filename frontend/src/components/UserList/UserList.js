@@ -1,44 +1,48 @@
 import Axios from "axios";
 import { useEffect, useState } from "react";
 import UserListRow from "./UserListRow";
-
 import "./UserList.css";
 
-function UserList()
-{
-    const [arr,setArr] = useState([]);
-    useEffect(()=>{
-        Axios.get("https://eventhub-t514.onrender.com/eventRoute/user-list")
-        .then((res)=>{
-            if(res.status === 200)
-                setArr(res.data);
-            else
-                Promise.reject();
-        })
-        .catch((err)=> alert(err));
-    },[]);
+function UserList() {
+    const [arr, setArr] = useState([]);
 
-    const ListItems = () =>{
-        return arr.map((val,ind)=>{  //[{_id, username, fullName, email, phone},{},{},{}]
-            return <UserListRow obj={val}/>
-        })
-    }
+    useEffect(() => {
+        Axios.get("http://localhost:4000/eventRoute/user-list")
+            .then((res) => {
+                if (res.status === 200) {
+                    setArr(res.data);
+                }
+            })
+            .catch((err) => alert(err));
+    }, []);
+
+    const ListItems = () => {
+        return arr.map((val, ind) => (
+            <UserListRow key={ind} obj={val} />
+        ));
+    };
+
     return (
-        <table className = "userDisplayTable"
-        style={{maxWidth:"60%", margin: "50px auto"}} 
-        border = "1" bordercolor = "white" cellspacing = "0" cellpadding = "5">
-            <thead>
-                <tr>
-                    <th class="text-center">Username</th>
-                    <th class="text-center">Full Name</th>
-                    <th class="text-center">Email</th>
-                    <th class="text-center">Phone</th>
-                </tr>
-            </thead>
-            <tbody>
-                {ListItems()}
-            </tbody>
-        </table>
-    )
+        <div className="user-page">
+            <h2 className="title">Registered Users</h2>
+
+            <div className="table-wrapper">
+                <table className="user-table">
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>{ListItems()}</tbody>
+                </table>
+            </div>
+        </div>
+    );
 }
+
 export default UserList;

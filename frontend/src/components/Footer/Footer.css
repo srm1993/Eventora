@@ -1,39 +1,70 @@
-.footer{
-    display: flex;
-    flex-direction: row;
-    margin-top: 15%;
-    position: relative;
-    background-color: rgb(10,4,22);
-    bottom: 0 !important;
-    padding-top: 10px !important;
-    margin-bottom: 0;
-    max-height: fit-content;
-    
+
+/* ===== FOOTER WRAPPER ===== */
+.footer {
+    width: 100%;
+    background: linear-gradient(135deg, #0f172a, #111827);
+    padding: 25px 0;
+    margin-top: 0;          /* IMPORTANT: remove gap */
+    border-top: 1px solid rgba(255,255,255,0.08);
 }
 
-.footer-copyright{
-    text-align: center !important;
-  }
-  
-  .footer-body{
-    margin-left: 70vw;
-    text-align: center !important;
-    padding: 10px;
-    padding-bottom: 0;
-  }
-  
-  
-  .footer h4 {
-    font-size: 1em;
-    color: rgba(255, 255, 255, 0.61) !important;
-    margin-top: 0.5em !important;
-    /* margin-bottom: 0.5em !important; */
-    padding-left: 10px;
-    padding-right: 10px;
-    text-underline-offset: 0;
-  }
+/* ===== MAIN CONTAINER ===== */
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
 
-  .footer-icons{
-    color: aliceblue;
-    padding-left: 5px;
-  }
+/* ===== LEFT TEXT ===== */
+.footer-left h4 {
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    margin: 0;
+}
+
+/* ===== CENTER LINKS ===== */
+.footer-links {
+    display: flex;
+    gap: 25px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #ff7a00;
+}
+
+/* ===== SOCIAL ICONS ===== */
+.footer-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-icons a {
+    color: rgba(255,255,255,0.7);
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.footer-icons a:hover {
+    color: #ff7a00;
+    transform: translateY(-2px);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+}
